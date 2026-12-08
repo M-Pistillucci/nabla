@@ -15,6 +15,18 @@ cp -avf "/ctx/system_files"/. /
 # this installs a package from fedora repos
 dnf5 install -y tmux
 
+# Repo Terra
+dnf5 install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+
+# Desktop
+dnf5 install -y noctalia umbriel-nightly noctalia-greeter greetd
+
+# Componenti che servono a un desktop
+dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
+    pipewire pipewire-pulseaudio wireplumber \
+    xwayland-satellite xdg-desktop-portal-gtk \
+    NetworkManager-wifi google-noto-sans-fonts kitty tmux
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
