@@ -40,6 +40,9 @@ dnf install -y umbriel-nightly noctalia code zed \
 # Desktop
 dnf5 install -y noctalia umbriel-nightly luciole-nightly noctalia-greeter greetd
 
+# RDP
+dnf5 install -y freerdp
+
 # Componenti che servono a un desktop
 dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
     pipewire pipewire-pulseaudio wireplumber \
