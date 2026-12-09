@@ -47,7 +47,7 @@ dnf5 install -y freerdp
 dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
     pipewire pipewire-pulseaudio wireplumber \
     xwayland-satellite \
-    NetworkManager-wifi google-noto-sans-fonts kitty ghostty tmux
+    NetworkManager-wifi NetworkManager-openvpn google-noto-sans-fonts kitty ghostty tmux
 
 # Use a COPR Example:
 #
