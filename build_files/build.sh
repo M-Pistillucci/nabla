@@ -42,7 +42,7 @@ dnf5 install -y xdg-desktop-portal xdg-desktop-portal-gtk \
 
 # APPS
 dnf5 install -y flatpak code zed zathura zathura-pdf-mupdf freerdp \
-  google-noto-sans-fonts ghostty tmux
+  google-noto-sans-fonts ghostty tmux fastfetch
 
 
 # Use a COPR Example:
