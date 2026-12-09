@@ -31,7 +31,7 @@ EOF
 dnf5 install -y umbriel-nightly luciole-nightly noctalia noctalia-greeter greetd
 
 # GNOME
-dnf5 install -y gnome-calculator gnome-keyring
+dnf5 install -y gnome-calculator gnome-keyring gnome-keyring-pam
 
 # Desktop
 dnf5 install -y xdg-desktop-portal xdg-desktop-portal-gtk \
