@@ -26,28 +26,24 @@ gpgcheck=1
 gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 EOF
 
-# GNOME minimale e base desktop
-dnf install -y gdm gnome-shell gnome-session-wayland-session \
-  gnome-control-center nautilus ptyxis gnome-keyring \
-  xdg-desktop-portal-gnome xdg-desktop-portal-gtk \
-  NetworkManager-wifi bluez pipewire-pulseaudio wireplumber \
-  mesa-dri-drivers xorg-x11-server-Xwayland flatpak
 
-# Umbriel, Noctalia e app
-dnf install -y umbriel-nightly noctalia code zed \
-  zathura zathura-pdf-mupdf freerdp
+# Noctalia Stack
+dnf5 install -y umbriel-nightly luciole-nightly noctalia noctalia-greeter greetd
+
+# GNOME
+dnf5 install -y gnome-calculator gnome-keyring
 
 # Desktop
-dnf5 install -y noctalia umbriel-nightly luciole-nightly noctalia-greeter greetd
+dnf5 install -y xdg-desktop-portal xdg-desktop-portal-gtk \
+  NetworkManager-wifi NetworkManager-openvpn \
+  bluez pipewire pipewire-pulseaudio wireplumber \
+  mesa-dri-drivers mesa-vulkan-drivers \
+  xorg-x11-server-Xwayland xwayland-satellite
 
-# RDP
-dnf5 install -y freerdp
+# APPS
+dnf5 install -y flatpak code zed zathura zathura-pdf-mupdf freerdp \
+  google-noto-sans-fonts ghostty tmux
 
-# Componenti che servono a un desktop
-dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
-    pipewire pipewire-pulseaudio wireplumber \
-    xwayland-satellite \
-    NetworkManager-wifi NetworkManager-openvpn google-noto-sans-fonts kitty ghostty tmux
 
 # Use a COPR Example:
 #
@@ -59,5 +55,9 @@ dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
-systemctl enable gdm
+systemctl enable greetd
 systemctl set-default graphical.target
+
+# Pulizia finale
+dnf5 clean all
+rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
