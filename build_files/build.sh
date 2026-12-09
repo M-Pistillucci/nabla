@@ -38,13 +38,13 @@ dnf install -y umbriel-nightly noctalia code zed \
   zathura zathura-pdf-mupdf freerdp
 
 # Desktop
-dnf5 install -y noctalia umbriel-nightly noctalia-greeter greetd
+dnf5 install -y noctalia umbriel-nightly luciole-nightly noctalia-greeter greetd
 
 # Componenti che servono a un desktop
 dnf5 install -y mesa-dri-drivers mesa-vulkan-drivers \
     pipewire pipewire-pulseaudio wireplumber \
     xwayland-satellite \
-    NetworkManager-wifi google-noto-sans-fonts kitty tmux
+    NetworkManager-wifi google-noto-sans-fonts kitty ghostty tmux
 
 # Use a COPR Example:
 #
