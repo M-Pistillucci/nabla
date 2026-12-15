@@ -38,7 +38,8 @@ dnf5 install -y xdg-desktop-portal xdg-desktop-portal-gtk \
   NetworkManager-wifi NetworkManager-openvpn \
   bluez pipewire pipewire-pulseaudio wireplumber \
   mesa-dri-drivers mesa-vulkan-drivers \
-  xorg-x11-server-Xwayland xwayland-satellite
+  xorg-x11-server-Xwayland xwayland-satellite \
+  glibc-langpack-en
 
 # APPS
 dnf5 install -y flatpak code zed zathura zathura-pdf-mupdf freerdp \
