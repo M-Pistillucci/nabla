@@ -46,6 +46,10 @@ dnf5 install -y flatpak code zed zathura zathura-pdf-mupdf freerdp \
   google-noto-sans-fonts ghostty tmux fastfetch
 
 
+
+# Firewall
+dnf5 install -y firewalld
+
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -58,6 +62,8 @@ dnf5 install -y flatpak code zed zathura zathura-pdf-mupdf freerdp \
 systemctl enable podman.socket
 systemctl enable greetd
 systemctl set-default graphical.target
+systemctl enable firewalld
+firewall-offline-cmd --set-default-zone=public
 
 # Pulizia finale
 dnf5 clean all
