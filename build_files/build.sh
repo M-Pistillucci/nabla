@@ -63,7 +63,7 @@ systemctl enable podman.socket
 systemctl enable greetd
 systemctl set-default graphical.target
 systemctl enable firewalld
-firewall-offline-cmd --set-default-zone=public
+firewall-offline-cmd --set-default-zone=public || true
 
 # Pulizia finale
 dnf5 clean all
