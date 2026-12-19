@@ -74,7 +74,7 @@ fi
 
 # Pulizia finale dnf
 dnf5 clean all
-rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
+rm -rf /var/cache/dnf /var/log/dnf* #/tmp/*
 
 # Rigenerazione Initramfs
 KERNEL_VERSION="$(rpm -q --queryformat='%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
