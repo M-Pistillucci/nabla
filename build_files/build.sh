@@ -60,6 +60,7 @@ dnf5 install -y firewalld
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+systemctl disable gdm
 systemctl enable greetd
 systemctl set-default graphical.target
 systemctl enable firewalld
