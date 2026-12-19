@@ -66,9 +66,6 @@ systemctl set-default graphical.target
 systemctl enable firewalld
 firewall-offline-cmd --set-default-zone=public || true
 
-# Pulizia finale
-dnf5 clean all
-rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
 
 IMAGE_NAME=silverblue /tmp/akmods-rpms/ublue-os/nvidia-install.sh
 
@@ -77,3 +74,7 @@ export DRACUT_NO_XATTR=1
 dracut --no-hostonly --kver "$KERNEL_VERSION" --reproducible --add ostree \
     -f "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
+
+# Pulizia finale
+dnf5 clean all
+rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
