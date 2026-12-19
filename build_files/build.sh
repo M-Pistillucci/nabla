@@ -67,14 +67,18 @@ systemctl enable firewalld
 firewall-offline-cmd --set-default-zone=public || true
 
 
-IMAGE_NAME=silverblue /tmp/akmods-rpms/ublue-os/nvidia-install.sh
+# Installazione Driver NVIDIA (se previsti dalla build)
+if [ -f /tmp/akmods-rpms/ublue-os/nvidia-install.sh ]; then
+    IMAGE_NAME=silverblue /tmp/akmods-rpms/ublue-os/nvidia-install.sh
+fi
 
+# Pulizia finale dnf
+dnf5 clean all
+rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
+
+# Rigenerazione Initramfs
 KERNEL_VERSION="$(rpm -q --queryformat='%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
 export DRACUT_NO_XATTR=1
 dracut --no-hostonly --kver "$KERNEL_VERSION" --reproducible --add ostree \
     -f "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
-
-# Pulizia finale
-dnf5 clean all
-rm -rf /var/cache/dnf /var/log/dnf* /tmp/*
